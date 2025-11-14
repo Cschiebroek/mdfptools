@@ -1,14 +1,8 @@
-import pickle
 from mdtraj.geometry import _geometry
 from mdtraj.utils import ensure_type
 import copy
-from simtk.openmm.app import *
-from simtk.openmm import *
-from simtk.unit import *
-import itertools
-import io
-import parmed
-from math import sqrt
+from openmm.app import *
+from openmm import *
 import mdtraj as md
 import numpy as np
 import tempfile

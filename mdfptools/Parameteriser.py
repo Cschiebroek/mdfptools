@@ -4,9 +4,9 @@ from functools import partialmethod
 # import contextlib
 
 from simtk import unit  # Unit handling for OpenMM
-from simtk.openmm import *
-from simtk.openmm.app import *
-from simtk.openmm.app import PDBFile
+from openmm import *
+from openmm.app import *
+from openmm.app import PDBFile
 
 try:
     from openff.toolkit.topology import Molecule, Topology
@@ -140,7 +140,7 @@ class BaseParameteriser():
 
                 except ModuleNotFoundError:
                     from openforcefield.utils.toolkits import AmberToolsToolkitWrapper
-                molecule.compute_partial_charges_am1bcc(toolkit_registry=AmberToolsToolkitWrapper())
+                molecule.assign_partial_charges(toolkit_registry=AmberToolsToolkitWrapper(),charge_model="am1bcc")
 
         except Exception as e:
             raise ValueError("Charging Failed : {}".format(e))  # TODO
@@ -290,7 +290,7 @@ class BaseParameteriser():
                 from openff.toolkit.utils import OpenEyeToolkitWrapper
             except ModuleNotFoundError:
                 from openforcefield.utils.toolkits import OpenEyeToolkitWrapper
-            molecule.compute_partial_charges_am1bcc(toolkit_registry=OpenEyeToolkitWrapper())
+            molecule.assign_partial_charges(toolkit_registry=OpenEyeToolkitWrapper(), charge_model="am1bcc")
 
         except Exception as e:
             raise ValueError("Charging Failed : {}".format(e))  # TODO
@@ -400,7 +400,7 @@ class LiquidParameteriser(BaseParameteriser):
                 [cls.smiles], [num_lig], density=density, 		box_scaleup_factor=cls.box_scaleup_factor, box_buffer=2.0)
         except:
             box_size = approximate_volume_by_density(
-                [cls.smiles], [num_lig], density=density, 		box_scaleup_factor=box_scaleup_factor, box_buffer=2.0)
+                [cls.smiles], [num_lig], density=density, 		box_scaleup_factor=cls.box_scaleup_factor, box_buffer=2.0)
 
         packmol_out = packmol.pack_box([ligand_mdtraj], [num_lig], box_size=box_size)
 
